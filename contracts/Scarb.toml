@@ -1,0 +1,17 @@
+[workspace]
+members = ["aru_sn", "stars_vault", "stars_oracle", "stars_core", "stars_gov"]
+
+[workspace.dependencies]
+starknet = "2.8.0"
+openzeppelin = { git = "https://github.com/OpenZeppelin/cairo-contracts.git", tag = "v0.17.0" }
+
+[workspace.scripts]
+test = "snforge test"
+
+[profile.dev.cairo]
+sierra = true
+casm = true
+
+[profile.release.cairo]
+sierra = true
+casm = true

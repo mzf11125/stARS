@@ -1,0 +1,13 @@
+{
+  "name": "stars-scripts",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "deploy": "node deploy.js",
+    "deploy:sepolia": "node deploy.js sepolia",
+    "deploy:mainnet": "node deploy.js mainnet"
+  },
+  "dependencies": {
+    "starknet": "^6.11.0"
+  }
+}

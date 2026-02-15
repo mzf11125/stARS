@@ -1,0 +1,38 @@
+{
+  "name": "@stars/sdk",
+  "version": "0.1.0",
+  "description": "STARS Protocol SDK for AI Agents",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest"
+  },
+  "keywords": [
+    "starknet",
+    "stars",
+    "defi",
+    "agents",
+    "ai"
+  ],
+  "dependencies": {
+    "starknet": "^6.11.0",
+    "get-starknet-core": "^3.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5",
+    "vitest": "^1.0.0"
+  }
+}

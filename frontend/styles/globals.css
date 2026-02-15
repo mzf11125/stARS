@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --terminal-bg: 10, 10, 10;
+    --terminal-primary: 0, 255, 65;
+    --terminal-secondary: 0, 143, 17;
+    --terminal-alert: 255, 51, 51;
+    --terminal-warning: 255, 204, 0;
+  }
+
+  * {
+    @apply border-terminal-border;
+  }
+
+  body {
+    @apply bg-terminal-bg text-terminal-primary font-terminal antialiased;
+    font-feature-settings: 'liga' 0, 'calt' 0;
+  }
+
+  /* Scanline effect */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    z-index: 9999;
+  }
+
+  /* CRT flicker effect */
+  @keyframes flicker {
+    0% { opacity: 0.97; }
+    5% { opacity: 0.95; }
+    10% { opacity: 0.9; }
+    15% { opacity: 0.95; }
+    20% { opacity: 0.98; }
+    100% { opacity: 0.97; }
+  }
+
+  .crt-effect {
+    animation: flicker 0.15s infinite;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-terminal-dim;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-terminal-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-terminal-primary;
+  }
+}
+
+@layer components {
+  .terminal-box {
+    @apply bg-terminal-dim border border-terminal-border rounded-none p-4;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.1);
+  }
+
+  .terminal-header {
+    @apply border-b border-terminal-border pb-2 mb-4 flex items-center justify-between;
+  }
+
+  .terminal-title {
+    @apply text-sm uppercase tracking-widest text-terminal-secondary;
+  }
+
+  .terminal-value {
+    @apply text-2xl font-mono font-bold;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+  }
+
+  .terminal-value-lg {
+    @apply text-4xl font-mono font-bold;
+    text-shadow: 0 0 15px rgba(0, 255, 65, 0.7);
+  }
+
+  .terminal-label {
+    @apply text-xs uppercase tracking-wider text-gray-500;
+  }
+
+  .terminal-btn {
+    @apply px-4 py-2 bg-transparent border border-terminal-primary text-terminal-primary
+           hover:bg-terminal-primary hover:text-terminal-bg
+           transition-all duration-200 font-mono text-sm uppercase tracking-wider;
+    cursor: pointer;
+  }
+
+  .terminal-btn-alert {
+    @apply border-terminal-alert text-terminal-alert
+           hover:bg-terminal-alert;
+  }
+
+  .terminal-input {
+    @apply bg-terminal-bg border border-terminal-border text-terminal-primary
+           px-4 py-2 font-mono focus:outline-none focus:border-terminal-primary;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .blink-cursor::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+  }
+
+  /* Data grid */
+  .terminal-grid {
+    @apply grid grid-cols-12 gap-4 font-mono text-sm;
+  }
+
+  .terminal-grid-cell {
+    @apply p-2 border border-terminal-border;
+  }
+
+  /* Status indicator */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+    box-shadow: 0 0 5px currentColor;
+  }
+
+  .status-dot-online {
+    @apply bg-terminal-primary;
+  }
+
+  .status-dot-offline {
+    @apply bg-terminal-alert;
+  }
+
+  /* Chart container */
+  .chart-container {
+    @apply w-full h-48 bg-terminal-dim border border-terminal-border relative;
+  }
+}
+
+/* Utility classes for terminal effects */
+.terminal-glow {
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.2),
+              inset 0 0 20px rgba(0, 255, 65, 0.05);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.8),
+               0 0 20px rgba(0, 255, 65, 0.4);
+}
+
+.text-alert-glow {
+  text-shadow: 0 0 10px rgba(255, 51, 51, 0.8),
+               0 0 20px rgba(255, 51, 51, 0.4);
+}
